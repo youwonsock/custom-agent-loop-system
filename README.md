@@ -2,25 +2,40 @@
 
 [English](README.en.md)
 
-로컬 코딩 CLI를 에이전트 그래프로 연결하는 웹 앱입니다. 브라우저에서 역할과 성공·실패 경로를 편집하면, 내 컴퓨터의 Node.js 워커가 Codex·Claude Code·OpenCode·Kilo를 실행합니다. 화면은 한국어와 영어를 제공합니다(상단 언어 버튼). 실행 사유, 모델 프롬프트, `docs/` 문서는 한국어입니다.
+로컬 코딩 CLI(Codex·Claude Code·OpenCode·Kilo)를 계획·구현·테스트·검토·승인 역할의 그래프로 연결해 실행하는 웹 앱입니다. 브라우저에서 역할과 성공·실패 경로를 편집하면 내 컴퓨터의 Node.js 워커가 CLI를 실행하고, 모델의 보고가 아니라 실제로 관측한 명령 결과로 성공 여부를 판정합니다.
+
+저장소 이름 `custom-agent-loop-system`은 VS Code 확장으로 시작한 초기 이름이고, 웹 앱으로 옮기면서 앱 이름을 Agent Graph Studio로 정했습니다. CLI 명령 이름은 `agent-loop`입니다.
+
+## 결과
+
+- **receipt 기반 성공 판정.** `SUCCESS`는 CLI 이벤트에서 관측한 명령과 종료 코드(receipt)를 근거로 판정합니다. 모든 필수 요구사항의 증거, 실제로 성공한 테스트 명령, 최종 승인이 모두 있어야 하며, 어느 경로로 도착하든 같은 검사(`src/core/verification/success_gate.ts`)를 거칩니다.
+- **서명된 VM 실행 기록.** VM에서 실행한 명령은 시작·종료와 종료 코드를 서명한 기록으로 남기고, 기록이 없는 Bash 결과는 호스트 실행으로 세어 성공을 막습니다. 최종 표본의 VM 모드 실행에서 명령 10개가 모두 서명됐고 우회는 0건이었습니다.
+- **자동 테스트 433개.** `npm test` 기준 431개 통과, 0개 실패이고, Windows 전용 2개는 건너뜁니다(macOS arm64, Node 24.22.2에서 실행). 네 CLI의 프로토콜을 흉내 내는 가짜 CLI를 써서 모델 비용이 들지 않습니다.
+- **실제 모델 10회 모두 `SUCCESS`.** Claude Haiku 5.5로 고정 시나리오 2종을 5회씩 실행해 10회 모두 복구 없이 `SUCCESS`였습니다(코드 `8f2b4cd`, 2026-11-02). 표본이 작아 성공률을 뜻하지는 않습니다.
+- **3개 OS CI.** GitHub Actions가 Windows·Ubuntu·macOS에서 포맷·타입·단위 테스트·패키지 검사를 실행하고, 브라우저 시나리오와 Linux 격리 스위트를 따로 실행합니다.
+
+실행별 결과와 한계는 [검증 기록](docs/VERIFICATION.md)에 있습니다.
 
 ## 시작
 
-Node.js 24 이상과, 설치·로그인된 코딩 CLI가 하나 이상 필요합니다.
+Node.js 24 이상이 필요합니다. 그래프 편집 화면은 이것만으로 열리고, 그래프를 실행하려면 설치·로그인된 코딩 CLI가 하나 이상 있어야 합니다. npm에는 배포하지 않았으므로 저장소를 받아 실행합니다.
 
 ```sh
+git clone https://github.com/youwonsock/custom-agent-loop-system.git
+cd custom-agent-loop-system
 npm ci
 npm start
 ```
 
-앱은 `http://127.0.0.1:4317`에서 열립니다. 브라우저를 닫아도 실행은 계속되고, 서버는 터미널에서 Ctrl+C로 끕니다.
+`npm start`는 빌드한 뒤 앱을 `http://127.0.0.1:4317`에서 엽니다. 브라우저를 닫아도 실행은 계속되고, 서버는 터미널에서 Ctrl+C로 끕니다. 화면은 한국어와 영어를 제공합니다(상단 언어 버튼). 실행 사유, 모델 프롬프트, `docs/` 문서는 한국어입니다.
+
+빌드한 뒤에는 포트와 저장 위치를 직접 지정해 실행할 수 있습니다.
 
 ```sh
 node dist/src/server/cli.js ui --no-open
 node dist/src/server/cli.js ui --port 4320 --root /absolute/path/to/workspace
 ```
 
-- npm 패키지로 설치했다면 `agent-loop ui`로 실행합니다.
 - 데이터는 `~/.agent-loop/graph-workspace`에 저장합니다.
 - 이전 버전의 데이터는 읽거나 변환하지 않습니다. 파일은 디스크에 남지만 목록에 나타나지 않습니다.
 - macOS 실행기: `npm run build:launcher:mac`으로 **Agent Graph Studio.app**을 만들어 더블클릭합니다. Xcode Command Line Tools가 필요하고, 로그인 셸의 Node.js를 씁니다.
@@ -72,7 +87,7 @@ node dist/src/server/cli.js ui --port 4320 --root /absolute/path/to/workspace
 **↻ 자율 제작 그래프**는 무인 실행용입니다.
 - 계획 하나를 자동으로 고릅니다.
 - `.agent-graph/verification.json`의 검사를 고정합니다.
-- 검사 실패는 구현으로 돌려보내 정해진 횟수 안에서 고칩니다.
+- 검사 실패는 구현으로 돌려보내 정해진 횟수(기본 5회) 안에서 고칩니다.
 
 `SUCCESS`의 조건:
 - 모든 필수 요구사항에 대한 증거가 있어야 합니다.
@@ -106,13 +121,15 @@ node dist/src/server/cli.js ui --port 4320 --root /absolute/path/to/workspace
 
 ## CLI
 
+`agent-loop`은 `package.json`의 bin 이름입니다. 저장소에서는 `npm run build` 뒤에 `node dist/src/server/cli.js`로 같은 명령을 실행합니다.
+
 ```sh
-agent-loop init
-agent-loop graphs
-agent-loop models --connection CONNECTION_ID --target /absolute/project
-agent-loop run --graph GRAPH_ID --goal "목표" --target /absolute/project
-agent-loop resume --session SESSION_ID
-agent-loop verify-node-tests --target /absolute/project
+node dist/src/server/cli.js init
+node dist/src/server/cli.js graphs
+node dist/src/server/cli.js models --connection CONNECTION_ID --target /absolute/project
+node dist/src/server/cli.js run --graph GRAPH_ID --goal "목표" --target /absolute/project
+node dist/src/server/cli.js resume --session SESSION_ID
+node dist/src/server/cli.js verify-node-tests --target /absolute/project
 ```
 
 `--root`로 GUI와 같은 저장 영역을 지정할 수 있습니다.
