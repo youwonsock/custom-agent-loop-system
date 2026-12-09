@@ -2,7 +2,7 @@
 
 그래프 라이브러리의 **↻ 자율 제작 그래프**로 새 프리셋을 만든 뒤 CLI·모델·목표·대상 프로젝트를 지정한다. 이 프리셋은 계획 1개를 자동 선택하고, 구현 → 테스트 → 읽기 전용 검토 → 최종 승인으로 진행한다. 다른 그래프의 계획 승인 설정은 바꾸지 않는다. CLI에서는 `agent-loop init --autonomous`로 같은 프리셋을 추가할 수 있다.
 
-그래프 설정의 `자동 수정 루프`는 실패를 구현으로 되돌리며 기본 3회까지 수정한다. `실제 브라우저 검증 필수`가 켜진 웹 작업은 실제 플랫폼 검증 명령의 네이티브 종료 코드 0이 추가로 필요하다. 웹이 아닌 작업은 이 옵션을 끄고 해당 프로젝트의 실제 테스트를 사용한다. 빈 검사·보고서만 작성한 실행·생략·실패·낡은 근거로 SUCCESS를 만들지 않는다.
+그래프 설정의 `자동 수정 루프`는 실패를 구현으로 되돌리며 기본 5회까지 수정한다(`maxRepairCycles`). `실제 브라우저 검증 필수`가 켜진 웹 작업은 실제 플랫폼 검증 명령의 네이티브 종료 코드 0이 추가로 필요하다. 웹이 아닌 작업은 이 옵션을 끄고 해당 프로젝트의 실제 테스트를 사용한다. 빈 검사·보고서만 작성한 실행·생략·실패·낡은 근거로 SUCCESS를 만들지 않는다.
 
 ## 준비와 권한
 
@@ -206,7 +206,7 @@ literal 조회는 인용된 `|`/`;`와 실제 명령 연결을 구별하며, `ca
 
 검사 로그의 명시적 listen EPERM 등 환경 진단은 원래 nonzero exit를 유지한 채 `environmentError`에 출처·SHA-256·크기로 연결한다. 테스트는 증거를 무효화하고 WAITING_USER로 보존하며 자동 수정/무료 복구를 예약하지 않는다. 필요한 환경이 복구되면 같은 방문에서 모든 검사를 새로 실행해야 한다. 구현의 plain BLOCKED 또는 bracket/bare AGENT_REPORT JSON(blockedKind/관찰된 blocked_kind 외부 표기)도 PHASE_DONE과 함께 있어도 성공 handoff가 되지 않는다. product/test_setup blocker는 같은 구현 역할의 유한 보완으로 남긴다. 코드 예제의 보고 문자열은 외부 blocker로 사용하지 않는다.
 
-Codex 설정 근거: [공식 매뉴얼](https://developers.openai.com/codex/codex-manual.md)의 network access/policy와 automatic approval review. 실제 실행 가능성은 위 native 점검 및 별도 실제 모델 실행 결과로 확인한다. 공개 CLI/API·그래프2/연결1/세션3/계약1 버전과 기본 전체 예산은 유지한다.
+Codex 설정 근거: [공식 매뉴얼](https://developers.openai.com/codex/codex-manual.md)의 network access/policy와 automatic approval review. 실제 실행 가능성은 위 native 점검 및 별도 실제 모델 실행 결과로 확인한다. 공개 CLI/API·그래프2/연결1/세션3/계약1 버전과 기본 전체 예산은 유지한다(이 절을 쓴 시점의 버전이며, 현재 세션 버전은 4다).
 
 ## Kilo 프로그램 내부 I/O 격리
 
