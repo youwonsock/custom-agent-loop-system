@@ -47,7 +47,7 @@ node dist/src/server/cli.js ui --port 4320 --root /absolute/path/to/workspace
 | Apple Silicon macOS 26 | Apple container 1.6.0의 VM |
 | Linux | rootless Podman 컨테이너. 호스트 커널을 공유하므로 VM보다 경계가 약합니다 |
 
-`container` 또는 `podman`을 설치한 뒤 `npm run sandbox:prepare`를 실행합니다. 네트워크와 8GiB 이상의 여유 공간이 필요합니다. 준비되지 않았으면 Kilo 노드는 모델 호출 전에 멈춥니다. 자세한 내용은 [격리 설정](docs/AUTONOMOUS_WORKFLOW.md#kilo-프로그램-내부-io-격리)에 있습니다.
+`container` 또는 `podman`을 설치한 뒤 `npm run sandbox:prepare`를 실행합니다. 네트워크와 8GiB 이상의 여유 공간이 필요합니다. 준비되지 않았으면 Kilo 노드는 모델 호출 전에 멈춥니다.
 
 ## 그래프 만들기
 
@@ -79,7 +79,7 @@ node dist/src/server/cli.js ui --port 4320 --root /absolute/path/to/workspace
 - 실제로 실행한 테스트가 성공해야 합니다.
 - 최종 승인을 받아야 합니다.
 
-기존 프로젝트에도 쓸 수 있습니다. 프로젝트에 자체 `test` 스크립트가 있으면 덮어쓰지 않습니다. 자세한 내용은 [자율 실행 안내](docs/AUTONOMOUS_WORKFLOW.md)와 [성공·실패·재시도 조건](docs/EXECUTION_CONDITIONS.md)에 있습니다.
+기존 프로젝트에도 쓸 수 있습니다. 프로젝트에 자체 `test` 스크립트가 있으면 덮어쓰지 않습니다.
 
 ## 실행 한도
 
@@ -136,12 +136,10 @@ npm run verify:vm         # macOS에서 실제 VM 테스트
 
 | 문서 | 내용 |
 | --- | --- |
-| [자율 실행](docs/AUTONOMOUS_WORKFLOW.md) | 자율 그래프의 준비, 검증 계약, 격리 |
-| [실행 조건](docs/EXECUTION_CONDITIONS.md) | 성공·실패·재시도 조건과 기본 한도 |
+| [검증 기록](docs/VERIFICATION.md) | 실제 모델 실행과 로컬 검사의 최신 결과, 한계 |
 | [아키텍처](docs/ARCHITECTURE.md) | 코드를 고치는 사람을 위한 내부 구조 |
 | [용어 사전](docs/GLOSSARY.md) | 용어와 제한값 |
-| [작업 현황](docs/STATUS.md) | 현재 상태, 남은 위험 |
-| [검증 기록](docs/VERIFICATION.md) | 최신 검증 결과. 이전 기록은 `docs/verification/` |
+| [개발 기록](docs/internal/README.md) | 개발 중 남긴 작업 이력과 상세 명세. 작성 시점 기준 |
 
 ## 라이선스
 

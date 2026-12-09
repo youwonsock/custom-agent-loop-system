@@ -47,7 +47,7 @@ Turn on **Run Claude commands in a VM** in graph settings to run Claude's Bash c
 | Apple Silicon macOS 26 | A VM through Apple container 1.6.0 |
 | Linux | A rootless Podman container. It shares the host kernel, so the boundary is weaker than a VM |
 
-After installing `container` or `podman`, run `npm run sandbox:prepare`. It needs network access and at least 8 GiB free. Without it, Kilo nodes stop before any model call. See [isolation settings](docs/AUTONOMOUS_WORKFLOW.md#kilo-프로그램-내부-io-격리).
+After installing `container` or `podman`, run `npm run sandbox:prepare`. It needs network access and at least 8 GiB free. Without it, Kilo nodes stop before any model call.
 
 ## Build a graph
 
@@ -79,7 +79,7 @@ A session reaches `SUCCESS` only when:
 - the tests it actually ran passed,
 - and the final approval accepted the work.
 
-It also works on existing projects. A project's own `test` script is never overwritten. See [the autonomous workflow](docs/AUTONOMOUS_WORKFLOW.md) and [success, failure and retry conditions](docs/EXECUTION_CONDITIONS.md).
+It also works on existing projects. A project's own `test` script is never overwritten.
 
 ## Limits you can set
 
@@ -138,12 +138,10 @@ The documents are in Korean.
 
 | Document | Contents |
 | --- | --- |
-| [Autonomous workflow](docs/AUTONOMOUS_WORKFLOW.md) | Preparing autonomous graphs, the verification contract, isolation |
-| [Execution conditions](docs/EXECUTION_CONDITIONS.md) | Success, failure and retry conditions and default limits |
+| [Verification](docs/VERIFICATION.md) | Latest results of real-model runs and local checks, and their limits |
 | [Architecture](docs/ARCHITECTURE.md) | Internal structure for people changing the code |
 | [Glossary](docs/GLOSSARY.md) | Terms and limit values |
-| [Status](docs/STATUS.md) | Current state and remaining risks |
-| [Verification](docs/VERIFICATION.md) | Latest verification results; older records in `docs/verification/` |
+| [Development records](docs/internal/README.md) | Work history and detailed specifications kept from development; each reflects the time it was written |
 
 ## License
 

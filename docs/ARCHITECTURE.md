@@ -1,6 +1,6 @@
 # 실행 구조
 
-2026-11-03 기준. 사용자 기능과 조건은 [README](../README.md), [실행 조건](EXECUTION_CONDITIONS.md), [자율 실행](AUTONOMOUS_WORKFLOW.md)을 기준으로 한다. 이 문서는 코드를 수정하는 사람을 위한 내부 구조다.
+2026-11-03 기준. 사용자 기능과 조건은 [README](../README.md), [실행 조건](internal/EXECUTION_CONDITIONS.md), [자율 실행](internal/AUTONOMOUS_WORKFLOW.md)을 기준으로 한다. 이 문서는 코드를 수정하는 사람을 위한 내부 구조다.
 
 
 ## `src/core` 폴더

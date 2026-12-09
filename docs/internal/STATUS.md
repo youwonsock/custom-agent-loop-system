@@ -1,20 +1,20 @@
 # 작업 현황과 남은 과제
 
-2026-11-03 기준. 실행 구조는 [ARCHITECTURE.md](ARCHITECTURE.md), 검사 결과의 기록은 [VERIFICATION.md](VERIFICATION.md)를 기준으로 한다. 이 문서는 다음 작업자가 지금 상태와 이어야 할 일을 확인하는 용도이며, 끝낸 계획은 [작업·검증 이력](verification/2026-11-history.md)으로 옮긴다. npm 패키지에는 포함하지 않는다.
+2026-11-03 기준. 실행 구조는 [ARCHITECTURE.md](../ARCHITECTURE.md), 검사 결과의 기록은 [VERIFICATION.md](../VERIFICATION.md)를 기준으로 한다. 이 문서는 그 시점의 상태와 남은 과제를 적은 기록이며, 끝낸 계획은 [작업·검증 이력](2026-11-history.md)에 있다. npm 패키지에는 포함하지 않는다.
 
 ## 현재 상태
 
 | 항목 | 상태 |
 | --- | --- |
 | 기준 코드 | `main` `2ffa860` 이후 (레거시 정리) |
-| 지원 범위 | 전 과정은 Claude 기준으로 검증했다. Claude 실행의 격리는 선택이다. 다른 CLI는 [VERIFICATION.md](VERIFICATION.md)의 기록 수준까지만 확인했다 |
+| 지원 범위 | 전 과정은 Claude 기준으로 검증했다. Claude 실행의 격리는 선택이다. 다른 CLI는 [VERIFICATION.md](../VERIFICATION.md)의 기록 수준까지만 확인했다 |
 | 원격 CI | `main`은 3개 OS, 브라우저, Linux 격리, `vm-result` 통과 없이는 병합되지 않는다(관리자 포함) |
 | 로컬 검사 \(macOS 26 arm64, 공식 Node 24.22.2\) | `verify:platform` 통과: 단위 433개 중 431 통과·0 실패·Windows 전용 2 건너뜀. `verify:vm` 46/46. `verify:browser` 28/28 (`be69b0b`) |
 | 실제 모델 호출 | Claude Haiku 5.5의 `tiny-web`·`tiny-web-tests` 각 5회, 중간 규모 과제 1회, VM 모드 1회 모두 `SUCCESS`(`8f2b4cd`). Codex·Kilo는 작은 시나리오만 `SUCCESS`, OpenCode는 미검증 |
 
 ## 정책
 
-- **호환.** 이전 버전 데이터와 호환하지 않고 마이그레이션도 두지 않는다(사용자 결정, 2026-11-02). 그래프는 version 2, 세션은 `stateVersion` 4만 읽는다. 읽을 수 없는 세션과 그래프는 목록에서 빠지고 파일은 그대로 남는다.
+- **호환.** 이전 버전 데이터와 호환하지 않고 마이그레이션도 두지 않는다(설계 결정, 2026-11-02). 그래프는 version 2, 세션은 `stateVersion` 4만 읽는다. 읽을 수 없는 세션과 그래프는 목록에서 빠지고 파일은 그대로 남는다.
 - **자율 그래프의 검증 계약.** 자율 그래프는 언제나 고정 검증 계약과 JSON 보고를 쓴다(2026-11-03). 계약을 끄는 `automation.verificationContract` 플래그는 없앴고, 저장 그래프에 남은 이 값은 무시하므로, 꺼 두었던 그래프도 계약을 쓴다. 평문 보고는 수동 그래프의 현재 기능이다.
 
 ## PR 기준
@@ -50,14 +50,6 @@
 
 테스트를 3개씩 동시에 실행해 Windows CI가 6~7분이 됐다(목표 6분 이하는 일부만 충족). 저장 필드 이름은 바꿀 이름을 찾지 못해 그대로 두었다. CLI fixture 3종은 역할이 달라 합치지 않았다.
 
-## 사용자 환경
-
-공식 Node 24.22.2를 `~/.local/opt/node-24`에 설치하고 `~/.zprofile`의 PATH 앞에 두었다. `.git/config`의 빈 `user.name`을 지웠고, 이 저장소의 push는 `gh` 계정을 쓰도록 저장소 설정에만 등록했다. `~/.npm-cache`의 root 소유 캐시는 `_cacache.root-owned-backup`으로 옮겨 두었고, 지우려면 `sudo`가 필요하다.
-
-앱 실행기는 로그인 셸의 `node`를 먼저 쓰고 Homebrew 빌드는 다른 Node 24 이상이 없을 때만 쓴다(PR #24).
-
 ## 브랜치와 태그
 
-원격과 로컬에는 `main`만 있고 태그는 없다. 병합한 작업 브랜치는 병합 직후 지운다.
-
-병합할 수 없는 이전 브랜치 2개를 보존하던 로컬 태그(`archive/codex/integrate-dependabot-branches` `9f39ebf`, `archive/codex/security-hotfix-3.4.1` `87f2b2c`)는 사용자 결정으로 2026-11-03에 지웠다. 둘 다 제거된 VS Code 확장 구조의 코드였다. `9f39ebf`는 원격 `refs/pull/7/head`로 아직 받을 수 있고, `87f2b2c`는 원격 참조가 없어, 이 복사본의 Git이 쓰지 않는 객체를 정리하면 복구할 수 없다.
+2026-11-03 기준으로 태그는 없고, 병합한 작업 브랜치는 병합 직후 지운다. 병합할 수 없는 이전 브랜치 2개(제거된 VS Code 확장 구조의 코드)를 보존하던 보관용 태그는 2026-11-03에 지웠다.

@@ -1,6 +1,6 @@
 # 검증 기록 (통합 계획 이전)
 
-통합 계획 이전의 기록이며, 최신 기록은 [VERIFICATION.md](../VERIFICATION.md)에 있다. `<로컬 증거>`는 당시 작업 컴퓨터에만 있던 상세 자료로, 저장소에 포함되지 않아 확인할 수 없다.
+통합 계획 이전의 기록이며, 최신 기록은 [VERIFICATION.md](../VERIFICATION.md)에 있다. `<로컬 증거>`는 당시 작업 컴퓨터에만 있던 상세 자료로, 저장소에 포함되지 않아 확인할 수 없다. 본문의 `artifacts/…` 경로도 검사 때 만든 산출물이어서 저장소에 없다.
 
 ## 실행 엔진 구조 정리·안전망·Windows PATH 수정 — 2026-10-30
 
@@ -10,7 +10,7 @@
 
 Prettier를 도입해 전체 소스를 포맷했다. `scripts/check-format-ast.js`로 변경된 TS/JS 128개 파일이 포맷 전과 같은 구문 트리임을 확인했고 포맷 커밋은 `.git-blame-ignore-revs`에 등록했다. `verify:platform`은 `format:check`를 먼저 실행한다.
 
-`GraphRuntime.execute()`를 약 840행에서 약 110행으로 줄이고 사전 검사·시도 전 가드·호출 구성·감독 실행·결과 기록·증거 게이트·완료 판정·실패 분류를 별도 메서드로 나눴다. 정지 경로는 `halt()`에서 방문 pause·예약 복구 취소 여부를 호출부가 명시하며 기존 경로별 차이를 그대로 유지한다([ARCHITECTURE.md](ARCHITECTURE.md)). CLI 종류에 따른 자동화 결정은 `run_policy.ts`로 모았다. 그래프에 `programIoGuard`가 있으면 실행 화면이 이 호스트에서 Kilo 노드가 정지할 조건과 Kilo 외 연결의 격리 범위를 안내한다.
+`GraphRuntime.execute()`를 약 840행에서 약 110행으로 줄이고 사전 검사·시도 전 가드·호출 구성·감독 실행·결과 기록·증거 게이트·완료 판정·실패 분류를 별도 메서드로 나눴다. 정지 경로는 `halt()`에서 방문 pause·예약 복구 취소 여부를 호출부가 명시하며 기존 경로별 차이를 그대로 유지한다([ARCHITECTURE.md](../ARCHITECTURE.md)). CLI 종류에 따른 자동화 결정은 `run_policy.ts`로 모았다. 그래프에 `programIoGuard`가 있으면 실행 화면이 이 호스트에서 Kilo 노드가 정지할 조건과 Kilo 외 연결의 격리 범위를 안내한다.
 
 미사용 코드(`path_utils`, `assertSafeSessionId`, 테스트 전용 `mergeReceipts`)와 은퇴한 파일을 가리키던 ignore·패키지 누출 검사 항목을 제거했다. npm 패키지에는 사용자 문서(`AUTONOMOUS_WORKFLOW.md`, `EXECUTION_CONDITIONS.md`)만 포함하고 이 기록과 인수 기준 문서는 제외한다. 기존 stateVersion 3 스냅샷 읽기와 수동 그래프의 평문 보고 형식은 현재 기능이므로 유지했다. 마이그레이션 코드는 없었다.
 
@@ -79,7 +79,7 @@ Windows 11 / Node 24.22.1의 `npm run verify:platform`(변경 대상 fb722bb + �
 
 실제 공급자 오류 로그 14건과 계획 형식 보완 2회가 있었고 무료 추가 복구 1회로 완주했다. write 인수 오류는 실 실행에서 0건으로, 해당 대체 경로는 회귀·실제 Kilo 설정 probe에서만 확인했다. 모델 자체 Node 3개는 엔진 smoke에 국한되며 컨트롤러/저장/HTTP의 자체 테스트 작성 폭은 추가 개선 대상이다. 한 번의 고정 계약 완주와 일반 작업의 가용성·테스트 설계 품질을 구분한다.
 
-새 커밋의 Windows/Linux 원격 CI·main 병합·push는 이번 요청에서 수행하지 않았다. [기준 main CI](https://github.com/youwonsock/custom-agent-loop-system/actions/runs/40105004387)는 이번 모델 실행과 별도다. 바탕화면 보고서 · 기계 판독 결과에 원시 로그·실패/성공 이력·스크린샷·정리 근거를 보존했다.
+새 커밋의 Windows/Linux 원격 CI·main 병합·push는 이 작업 범위에서 수행하지 않았다. [기준 main CI](https://github.com/youwonsock/custom-agent-loop-system/actions/runs/40105004387)는 이번 모델 실행과 별도다. 바탕화면 보고서 · 기계 판독 결과에 원시 로그·실패/성공 이력·스크린샷·정리 근거를 보존했다.
 
 
 ## 2026-10-24 Windows·Linux·macOS 원격 CI 통과와 main 반영
@@ -282,7 +282,7 @@ Luna 쓰기 역할은 세션 전용 래퍼의 네이티브 명령별 자동 승�
 | 패키지 내용 / 설치 실행 / 운영 의존성 audit | 42개 파일 정상, 설치 실행 통과, 취약점 0 |
 | 이번 변경의 Windows/Linux/Node 24 CI | 미실행, 새 Actions 링크 없음 |
 
-플랫폼 suite는 508c7cb, GUI suite는 28775e2에서 실행했다. 두 커밋 간 제품 코드 차이는 없다. 초기 패키지 검사 실패와 최종 순차 재검증 성공을 모두 보존했다. [플랫폼 요약](../artifacts/verification/platform-darwin-arm64/summary.json), [GUI 요약](../artifacts/verification/browser-darwin-arm64/summary.json).
+플랫폼 suite는 508c7cb, GUI suite는 28775e2에서 실행했다. 두 커밋 간 제품 코드 차이는 없다. 초기 패키지 검사 실패와 최종 순차 재검증 성공을 모두 보존했다. 플랫폼 요약(`artifacts/verification/platform-darwin-arm64/summary.json`), GUI 요약(`artifacts/verification/browser-darwin-arm64/summary.json`).
 
 실제 모델 호출은 fake CLI 회귀 검사와 구분한다. 이전 게임/세션을 보존하고 바탕화면 `agent graph test/retest-20261023-175531`의 복사본에서 재검증했다.
 
@@ -308,14 +308,14 @@ Luna 쓰기 역할은 세션 전용 래퍼의 네이티브 명령별 자동 승�
 
 | 검사 | 결과 | 증거 |
 |---|---|---|
-| 빌드 및 타입 검사 | 통과 | backend와 frontend 타입 검사를 빌드에 포함; [빌드 로그](../artifacts/verification/build.log) |
-| Node 24 단위·통합·공개 CLI | 69/69 통과 | [실행 로그](../artifacts/verification/node24-tests.log) |
-| Node 24 + Chromium GUI | 9/9 통과 | [GUI 로그](../artifacts/verification/gui.log), [시나리오](../test/e2e/studio.spec.ts) |
+| 빌드 및 타입 검사 | 통과 | backend와 frontend 타입 검사를 빌드에 포함; 빌드 로그(`artifacts/verification/build.log`) |
+| Node 24 단위·통합·공개 CLI | 69/69 통과 | 실행 로그(`artifacts/verification/node24-tests.log`) |
+| Node 24 + Chromium GUI | 9/9 통과 | GUI 로그(`artifacts/verification/gui.log`), [시나리오](../../test/e2e/studio.spec.ts) |
 | 데스크톱·태블릿·모바일 | 1440/800/390px 확인 | 전체 노드 화면 맞춤, 문서 및 패널 가로 넘침 검사; CUA 직접 확인 |
-| npm 패키지 내용 | 통과 | 테스트·VSIX·개발 소스·실행 데이터 제외; [목록 검사](../artifacts/verification/package-contents.log) |
-| 설치된 npm 패키지 | 통과 | CLI, 실제 JS/CSS 응답, 새 저장소, 네 모델 API, SDK 내장 CLI 없이 조회, IPC 정상 종료; [로그](../artifacts/verification/installed-package.log) |
-| CLI 도움말 | 통과 | [로그](../artifacts/verification/cli.log) |
-| 운영 의존성 audit | 알려진 취약점 0건 | [보고서](../artifacts/verification/audit.json) |
+| npm 패키지 내용 | 통과 | 테스트·VSIX·개발 소스·실행 데이터 제외; 목록 검사(`artifacts/verification/package-contents.log`) |
+| 설치된 npm 패키지 | 통과 | CLI, 실제 JS/CSS 응답, 새 저장소, 네 모델 API, SDK 내장 CLI 없이 조회, IPC 정상 종료; 로그(`artifacts/verification/installed-package.log`) |
+| CLI 도움말 | 통과 | 로그(`artifacts/verification/cli.log`) |
+| 운영 의존성 audit | 알려진 취약점 0건 | 보고서(`artifacts/verification/audit.json`) |
 | 변경 파일 공백 검사 | 통과 | git diff --check |
 
 실행 검증은 macOS arm64와 Node 24.21.0에서 수행했다. 호스트의 Node 25.2.1에서도 빌드·타입 검사와 앞선 회귀 시나리오를 확인했다. Windows·Linux·macOS의 Node 24 CI와 Linux 브라우저 CI를 구성했으며, 이 작업에서 원격 CI나 Windows/Linux 실기 실행 결과를 생성한 것은 아니다.
@@ -393,18 +393,18 @@ Luna 쓰기 역할은 세션 전용 래퍼의 네이티브 명령별 자동 승�
 | OpenCode | ready | 116 | 358 |
 | Kilo | ready | 441 | 1,155 |
 
-[실제 조회 요약](../artifacts/verification/native-models.json). 목록 조회 성공은 모든 모델의 실제 할당량·추론 권한을 보증하지 않는다. 코딩 실행·복구 시나리오는 결정적 fake CLI로 검증했으며 실제 모델에 유료 코딩 작업을 보내지 않았다.
+실제 조회 요약(`artifacts/verification/native-models.json`). 목록 조회 성공은 모든 모델의 실제 할당량·추론 권한을 보증하지 않는다. 코딩 실행·복구 시나리오는 결정적 fake CLI로 검증했으며 실제 모델에 유료 코딩 작업을 보내지 않았다.
 
 플랫폼 종료 차이의 근거는 [Node.js child process 문서](https://nodejs.org/api/child_process.html#subprocesskillsignal), 추론 variant map의 형식은 [OpenCode 모델 문서](https://opencode.ai/docs/models/#custom-variants)를 대조했다.
 
 ## 화면 증거와 재현
 
-- [데스크톱 편집기](../artifacts/screenshots/editor-desktop.png)
-- [800px 레이아웃](../artifacts/screenshots/layout-narrow.png)
-- [390px 레이아웃](../artifacts/screenshots/layout-mobile.png)
-- [모바일 노드 편집](../artifacts/screenshots/mobile-controls-verified.png)
-- [계획 수정·승인](../artifacts/screenshots/plan-review.png)
-- [실행 완료](../artifacts/screenshots/run-complete.png)
+- 데스크톱 편집기(`artifacts/screenshots/editor-desktop.png`)
+- 800px 레이아웃(`artifacts/screenshots/layout-narrow.png`)
+- 390px 레이아웃(`artifacts/screenshots/layout-mobile.png`)
+- 모바일 노드 편집(`artifacts/screenshots/mobile-controls-verified.png`)
+- 계획 수정·승인(`artifacts/screenshots/plan-review.png`)
+- 실행 완료(`artifacts/screenshots/run-complete.png`)
 
 ~~~sh
 npm run typecheck
@@ -428,7 +428,7 @@ npm audit --omit=dev --audit-level=high
 - 실제 앱 실행으로 브라우저의 그래프 편집기 표시 확인. 종료 버튼과 Cmd+Q 각각 실행기·도우미·서버 프로세스 종료 확인.
 - 실제 실행 환경은 macOS / Node.js 25.2.1이며, 추가 테스트는 임시 작업 공간을 사용하고 코딩 CLI를 호출하지 않았다. 이전 코어·GUI 전체 검증 횟수와 별도로 기록한다.
 
-[빌드 로그](../artifacts/verification/macos-launcher-build.log), [테스트 로그](../artifacts/verification/macos-launcher-tests.log), [실행 창](../artifacts/screenshots/macos-launcher.png).
+빌드 로그(`artifacts/verification/macos-launcher-build.log`), 테스트 로그(`artifacts/verification/macos-launcher-tests.log`), 실행 창(`artifacts/screenshots/macos-launcher.png`).
 
 ~~~sh
 npm run build:launcher:mac
@@ -450,7 +450,7 @@ npm run test:launcher:mac
 - 사용자 작업 공간의 기존 18개 파일은 수정 전후 SHA-256이 동일했다. 기존 시도를 다시 판정해 저장하거나 이전 응답을 자동 승인하지 않았고 실제 모델에 코딩 요청을 보내지 않았다. 저장 데이터는 기존 stateVersion 3을 유지한다.
 - macOS 더블클릭 실행기 통합 테스트도 **2/2** 통과했다. 수정된 소스로 빌드·서버 실행·기존 서버 재사용·소유한 서버만 종료하는 동작을 확인했다.
 
-[코어·CLI 로그](../artifacts/verification/qa-core-tests.log), [GUI 로그](../artifacts/verification/qa-gui-tests.log), [설치 패키지 검증](../artifacts/verification/qa-installed-package.log), [실제 로그 재판정](../artifacts/verification/qa-real-log-replay.json), [인증 오류 표시](../artifacts/screenshots/qa-auth-error-context.png), [QA 재개 완료](../artifacts/screenshots/qa-resume-verified.png).
+코어·CLI 로그(`artifacts/verification/qa-core-tests.log`), GUI 로그(`artifacts/verification/qa-gui-tests.log`), 설치 패키지 검증(`artifacts/verification/qa-installed-package.log`), 실제 로그 재판정(`artifacts/verification/qa-real-log-replay.json`), 인증 오류 표시(`artifacts/screenshots/qa-auth-error-context.png`), QA 재개 완료(`artifacts/screenshots/qa-resume-verified.png`).
 
 ## Windows Node 24 환경 복원 및 실행 수명 수정 — 2026-10-23
 
@@ -621,7 +621,7 @@ Actions 실행은 네 작업 모두 성공했고, OS별 플랫폼 artifact 3개�
 
 시작 후 사용자 제어·수동 승인·제품/플랫폼 소스·빌드·예산 변경은0회다. 테스트 역할의 실제 소스 변경0·보호 파일6개 유지·고정 단계 및 전체 예산 불변을 확인했다. native 완료 명령47건과 비정상 종료12건의 receipt/읽기 집계가 원시 로그와 일치했다. 관리자93354/포트54973, 관찰된 테스트 loopback 포트10개, 기록 호스트 식별50개를 확인해 잔류0·포트 폐쇄를 검증했고 PAUSED 상태 바이트도 유지했다. VM은 시작하지 않았으며 공용 Codex 데몬이나 전역 인증을 종료/수집/변경하지 않았다.
 
-상세 결과는 `<로컬 증거>/gpt-luna-storage-repair-20261025-203145/TEST_RESULTS.md`, `RESULTS.json`, `FINDINGS.md`, `results/baseline-controller.json`, `results/independent-postrun-controller.json`, `results/codex-native-audit.json`, `results/cleanup-verification.json`에 보존한다. 다음 검증 전에 정확한 로컬 테스트 명령의 네이티브 권한 준비와 캡처 로그의 환경 진단 전달·구현 BLOCKED 처리 개선이 필요하다. 이번 작업에서 해당 플랫폼 코드를 수정하거나 권한을 확대해 결과를 바꾸지 않았다. 새 원격 CI·push·merge·Actions 링크는 없다.
+상세 결과는 `<로컬 증거>/gpt-luna-storage-repair-20261025-203145/TEST_RESULTS.md`, `RESULTS.json`, `FINDINGS.md`, `results/baseline-controller.json`, `results/independent-postrun-controller.json`, `results/codex-native-audit.json`, `results/cleanup-verification.json`에 보존한다. 다음 검증 전에 정확한 로컬 테스트 명령의 네이티브 권한 준비와 캡처 로그의 환경 진단 전달·구현 BLOCKED 처리 개선이 필요하다. 이 검증에서는 해당 플랫폼 코드를 수정하거나 권한을 확대해 결과를 바꾸지 않았다. 새 원격 CI·push·merge·Actions 링크는 없다.
 
 ## Codex 로컬 HTTP·환경 오류 분리와 GPT Luna 무인 완료 — 2026-10-25
 
