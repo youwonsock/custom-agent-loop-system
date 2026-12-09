@@ -6,6 +6,8 @@ A web app that connects local coding CLIs (Codex, Claude Code, OpenCode, Kilo) i
 
 The repository name `custom-agent-loop-system` is the original name from when the project started as a VS Code extension; the app was named Agent Graph Studio when it moved to the web. The CLI command is `agent-loop`.
 
+<img src="docs/images/graph-editor.png" alt="Graph editor showing the default cross-verification loop: six role nodes (plan, build, test, review, approve, interrupt) connected by twelve success and failure edges" width="100%">
+
 ## Results
 
 - **Receipt-based success gate.** `SUCCESS` is decided from the commands and exit codes observed in CLI events (receipts). It needs evidence for every required requirement, a test command that actually succeeded, and the final approval, and every path to it goes through the same check (`src/core/verification/success_gate.ts`).

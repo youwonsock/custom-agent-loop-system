@@ -6,6 +6,8 @@
 
 저장소 이름 `custom-agent-loop-system`은 VS Code 확장으로 시작한 초기 이름이고, 웹 앱으로 옮기면서 앱 이름을 Agent Graph Studio로 정했습니다. CLI 명령 이름은 `agent-loop`입니다.
 
+<img src="docs/images/graph-editor.png" alt="그래프 편집 화면: 계획·구현·테스트·검토·승인·중단 노드 6개를 성공·실패 경로 12개로 연결한 기본 상호검증 루프" width="100%">
+
 ## 결과
 
 - **receipt 기반 성공 판정.** `SUCCESS`는 CLI 이벤트에서 관측한 명령과 종료 코드(receipt)를 근거로 판정합니다. 모든 필수 요구사항의 증거, 실제로 성공한 테스트 명령, 최종 승인이 모두 있어야 하며, 어느 경로로 도착하든 같은 검사(`src/core/verification/success_gate.ts`)를 거칩니다.
