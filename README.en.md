@@ -6,12 +6,12 @@ A web app that connects local coding CLIs (Codex, Claude Code, OpenCode, Kilo) i
 
 The repository name `custom-agent-loop-system` is the original name from when the project started as a VS Code extension; the app was named Agent Graph Studio when it moved to the web. The CLI command is `agent-loop`.
 
-<img src="docs/images/graph-editor.png" alt="Graph editor showing the default cross-verification loop: six role nodes (plan, build, test, review, approve, interrupt) connected by twelve success and failure edges" width="100%">
+<img src="docs/images/graph-editor.png" alt="Graph editor showing the default cross-check loop: six role nodes (plan, build, test, review, approve, interrupt) connected by twelve success and failure edges" width="100%">
 
 ## Results
 
 - **Receipt-based success gate.** `SUCCESS` is decided from the commands and exit codes observed in CLI events (receipts). It needs evidence for every required requirement, a test command that actually succeeded, and the final approval, and every path to it goes through the same check (`src/core/verification/success_gate.ts`).
-- **Signed VM execution records.** A command run in the VM leaves a signed record of its start, end and exit code, and a Bash result with no record counts as a host run and blocks success. In the VM-mode run of the final sample, all 10 commands were signed and none bypassed the VM.
+- **Signed VM execution records.** A command run in the VM leaves a signed record of its start, end and exit code, and a Bash result with no record counts as a host run and blocks success. In one real-model run with VM mode on, all 10 commands were signed and none bypassed the VM.
 - **433 automated tests.** With `npm test`, 431 pass, 0 fail and 2 Windows-only tests are skipped (run on macOS arm64, Node 24.22.2). They use fake CLIs that speak each CLI's protocol, so they cost no model usage.
 - **10 of 10 real-model runs reached `SUCCESS`.** Claude Haiku 5.5 ran two fixed scenarios five times each, and all 10 runs reached `SUCCESS` without recovery (code `8f2b4cd`, 2026-11-02). The sample is small and is not a success rate.
 - **CI on three operating systems.** GitHub Actions runs the format, type, unit test and package checks on Windows, Ubuntu and macOS, and runs the browser scenarios and the Linux isolation suite as separate jobs.
